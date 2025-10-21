@@ -1,0 +1,79 @@
+{
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "width": "container",
+    "height": 450,
+    "title": { 
+        "text": "Net exports of Malaysia (2015 to 2023)",
+        "fontSize": 20
+     },
+    "data": {
+        "url": "csv/trade_balance.csv"
+    },
+    "layer": [
+        {
+            "mark": {
+                "type": "line",
+                "point": true,
+                "color": "#7570b3"
+            },
+            "encoding": {
+                "x": { 
+                    "field": "Year", 
+                    "type": "temporal", 
+                    "timeUnit":"year", 
+                    "axis": {"grid": false},
+                    "title": "Year"
+                },
+                "y": { 
+                    "field": "Value (in billions of RM)", 
+                    "type": "quantitative", 
+                    "axis": {"grid": false}
+                },
+                "tooltip":[
+                    {"field": "Year", "type": "temporal", "format": "%Y"},
+                    {"field": "Value (in billions of RM)", "type": "quantitative", "format": ".2f"}
+                ]
+            }
+        },
+        {
+            "data": {
+                "values": [{"year": "2020"}]
+            },
+            "mark": {
+                "type": "rule",
+                "strokeDash": [5, 5],
+                "color": "red",
+                "strokeWidth": 2
+            },
+            "encoding": {
+                "x": {
+                    "field": "year",
+                    "type": "temporal",
+                    "timeUnit": "year"
+                }
+            }
+        },
+        {
+            "data": {
+                "values": [{"year": "2020"}]
+            },
+            "mark": {
+                "type": "text",
+                "align": "left",
+                "dx": 5,
+                "dy": -10,
+                "fontSize": 11,
+                "color": "red"
+            },
+            "encoding": {
+                "x": {
+                    "field": "year",
+                    "type": "temporal",
+                    "timeUnit": "year"
+                },
+                "y": {"value": 20},
+                "text": {"value": "Borders shut down due to Covid-19"}
+            }
+        }
+    ]
+}

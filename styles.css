@@ -1,0 +1,52 @@
+.vis-container {
+    width: 100%;
+}
+
+.description-left {
+    padding-right: 20px;
+}
+
+.pure-g {
+    margin-bottom: 40px;
+}
+
+h1 {
+  font-weight: 900;
+  font-family: "Times New Roman", Times, serif;
+}
+
+body *{
+  font-family: 'Open Sans', sans-serif;
+}
+
+.page {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.highlight-pink-vis-3-and-4 {
+  color: #c51b8a
+}
+
+.highlight-blue-vis-3-and-4-and-5 {
+  color: #7570b3
+}
+
+.highlight-orange-vis-3-and-4 {
+  color: #d95f02
+}
+
+.highlight-green {
+  color: green
+}
+
+.highlight-standard-blue {
+  color: blue
+}
+
+p {
+  line-height: 1.5;
+}
+.highlight-red {
+  color: red;
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Multiple Visualisations | An Example</title>
+  <!-- Import Vega & Vega-Lite (does not have to be from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.20.2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.17.0"></script>
+
+  <!-- Import pure.css -->
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css"
+    integrity="sha384-cg6SkqEOCV1NbJoCu11+bm0NvBRc8IYLRGXkmNrqUBfTjmMYwNKPWBTIKyw9mHNJ" crossorigin="anonymous">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS file -->
+  <link rel="stylesheet" type="text/css" href="styles.css" media="all">
+
+  </head>
+
+  <body>
+
+    <div class="page">
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-1-3">
+        <h1>Gross Domestic Product (GDP)</h1>
+        <p><b>Gross Domestic Product (GDP)</b> measures the total value of 
+            everything a country produces in goods and services over 
+            a set period. GDP includes <b>consumer spending</b>, <b>government 
+            spending</b>, <b>net exports</b>, and <b>total investments</b>
+            (investments/expenditures by businesses not run by the government).
+        </p>
+        <p>
+             In order to adjust for differences in prices across countries and 
+            inflation over time, the international dollar (int-$) is used, which adjusts using purchasing power parity (PPP) rates, and more.
+         <a href="https://ourworldindata.org/international-dollars">More info here.</a>
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis1" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            This map shows the GDP growth rate of the Southeast Asian countries from 1980 to 2024. When comparing Malaysia
+            to other countries, <b>Singapore</b> seems to have <b> a higher growth rate in most years</b>, while <b>Philippines</b> usually has
+            a <b>lower growth rate than Malaysia</b> except for a few years <b>until 2012, when Philippines regularly has higher growth rate</b> than
+            Malaysia with the exception of a few years between 2012 to 2024 (for example, Malaysia suffered a lower negative 
+            growth rate than Philippines during the 2020 COVID-19 pandemic).
+        </p>
+        <p>
+            The map also shows the effects of certain historical events on the region. For example, in the 1997 Asian financial 
+            crisis that started in Thailand, <b>Thailand suffered from a negative growth rate in 1997</b>, and <b>a lot of other countries
+            in the region also suffered from a negative GDP growth rate in 1998</b> as the effects of the crisis spread throughout the 
+            region, with <b>Indonesia being the country most severely affected by the crisis</b>, which had a -13.13% growth to their GDP,
+            while other countries such as<b> Cambodia, Laos and Vietnam</b> lasted through the crisis <b>without having a negative GDP growth rate</b>.
+        </p>
+        <p>
+            The <b>historical event</b> with the <b>most widespread effect</b> would be the recent <b>2020 COVID-19 pandemic</b>, where <b>almost every country</b> 
+            in the region except Brunei and Vietnam <b>suffered from negative GDP growth rates</b>.
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis2" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            This map shows how the GDP per capita of Southeast Asian countries has changed from 1990 to 2024. <b>Brunei</b> was the country
+            with the <b>highest GDP per capita back in 1990</b>, but <b>Singapore had overtaken that position since 2010</b>. In fact, <b>Brunei's GDP per capita</b>
+            had <b>dropped in 2024</b> when <b>compared to 1990</b>, whereas <b>every other country in the region</b> had <b>increased their GDP per capita in 2024 since 1990.</b>
+        </p>
+        <p>
+            During the 1997 Asian financial crisis that started in Thailand, <b>Thailand's GDP per capita</b> started to <b>take a hit in 1997</b>, whereas <b>other countries</b> in the region
+            had their GDP per capita <b>decreased in 1998</b> as the effects of the crisis spread, except for Cambodia, Laos, Vietnam and Myanmar.
+        </p>
+        <p>
+            The <b>historical event</b> with the <b>most widespread effect</b> would be the <b>2020 COVID-19 pandemic</b>, where <b>almost every country</b>
+            in the region apart than Vietnam and Timor-Leste <b>suffered from reduced GDP per capita</b>.
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis3" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            The <span class="highlight-red"><b>1997 Asian financial crisis</b></span> led to <span class="highlight-pink-vis-3-and-4"><b>consumer spending</b></span> as a share of <b>GDP at its lowest in 1998</b>. <span class="highlight-pink-vis-3-and-4"><b>Consumer 
+            spending</b></span> seems to increase after this 
+            until 2001, when the <span class="highlight-red"><b>dotcom bubble crash and 9/11 attacks</b></span> created instability and uncertainty in the global 
+            economy, leading to the Malaysian government <b>releasing stimulus packages in 2001 to revitalize the economy</b>, 
+            which might have helped <b>prevented <span class="highlight-pink-vis-3-and-4">consumer spending</span> from dropping by a lot</b>. In 2008, the global economy 
+            experienced the <span class="highlight-red"><b>2008 financial crisis</b></span>, and the government released <b>two stimulus packages, one during 2008, and 
+            another, much larger one in 2009</b>. This might have helped <span class="highlight-pink-vis-3-and-4"><b>consumer spending</b></span> to <b>noticeably increase as a share of GDP</b>. 
+        </p>
+        <p>
+             The  <span class="highlight-red"><b>1997 Asian financial crisis</b></span> led to the <b>government releasing stimulus 
+             packages as a response</b>, increasing <span class="highlight-blue-vis-3-and-4-and-5"><b>government spending</b></span> for the year 1997, and <span class="highlight-blue-vis-3-and-4-and-5"><b>government spending</b></span> as a share of GDP continued to increase until after 
+             the <span class="highlight-red"><b>dotcom bubble crash and 9/11 attacks</b></span> had affected the global economy and prompted the government to <b>release 
+             another stimulus package in 2001</b>. After 2003, <span class="highlight-blue-vis-3-and-4-and-5"><b>government spending</b></span> slowly went down, until 2008, when it went up 
+             again due to the <span class="highlight-red"><b>2008 financial crisis</b></span>. In response to the crisis, <b>the government released a stimulus package 
+             in 2008, and another, much larger package in 2009</b>, which explains why <span class="highlight-blue-vis-3-and-4-and-5"><b>government spending</b></span> is higher in 2009 than in 
+             2008. During the <span class="highlight-red"><b>COVID-19 pandemic</b></span> in 2020, <span class="highlight-blue-vis-3-and-4-and-5"><b>government spending</b></span> had increased as well
+        </p>
+        <p>
+            The <span class="highlight-orange-vis-3-and-4"><b>Foreign Direct Investment</b></span> in Malaysia as a share of its GDP <b>didn't change a lot throughout the years</b> except 
+            during major historical events, presumably due to uncertainty in the unstable economy during those times. However, 
+            the losses in percentage in <span class="highlight-orange-vis-3-and-4"><b>Foreign Direct Investment</b></span> during major historical event would quickly rebound. Excluding 
+            major historical events, <b>its share in the GDP was around 5% from 1970 to 2000</b>, aside from a minor peak in 1991 to 
+            1993, and <b>its share varies around 2-5% in the 21st century</b>.
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis4" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            <span class="highlight-pink-vis-3-and-4"><b>Imports</b></span>, <span class="highlight-orange-vis-3-and-4"><b>exports,</b></span> 
+            and total <span class="highlight-blue-vis-3-and-4-and-5"><b>trade (imports + exports)</b></span> have almost the exact same shape in the line chart.
+             It experienced major dip in 2020 due to borders being closed down due to the <span class="highlight-red"><b>COVID-19 pandemic.</b></span>
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis5" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            <!-- Compared to 2015 <span class="highlight-blue-vis-3-and-4-and-5"><b>net exports</b></span> data, <span class="highlight-blue-vis-3-and-4-and-5"><b>net exports</b></span> experienced a minor dip in 2017, a major increase in 2019, <b>and a sharp decline in 
+            2020</b>, presumably due to <span class="highlight-red"><b>borders being shut down because of the COVID-19 pandemic</b></span>. However, it continues to decline
+            past 2020, and hasn't recovered to pre-COVID-19 levels as of 2023. -->
+            <span class="highlight-blue-vis-3-and-4-and-5"><b>Net exports</b></span> experienced a sharp decline in 2020, 
+            presumably due to borders being shut down because of the <span class="highlight-red"><b>COVID-19 pandemic</b></span>. 
+            However, it continues to decline past 2020, and <b>hasn't recovered to pre-COVID-19 levels as of 2023</b>.
+        </p>
+        <p>
+            This chart also shows that Malaysia's <span class="highlight-blue-vis-3-and-4-and-5"><b>net export</b></span> has been <b>positive in its 
+            value</b>, which means that its exports > imports, since <span class="highlight-blue-vis-3-and-4-and-5"><b>net exports</b></span> is
+            calculated by exports - imports. This also means that <b>Malaysia is a 
+            trade surplus country</b> (a country having more exports than imports), 
+            and has been since 2015 or potentially before that.
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-2-3">
+        <div id="vis6" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+        <p>
+            This shows that while the <b>calculation of GDP does not consist of life satisfaction score, it has a logarithmic 
+            correlation with GDP per capita</b>. This indicates that there could be more ways to increase a country's GDP other 
+            than its own components.
+        </p>
+        <p>
+            Even if the correlation between 2 attributes are logarithmic, <span class="highlight-standard-blue"><b>Malaysia's</span> life satisfaction score hasn't reached the 
+            part of the <span class="highlight-green">trendline</span> where it starts to flatten out</b> (around life satisfaction score of 7), so trying to <b>increase 
+            life satisfaction score in <span class="highlight-standard-blue">Malaysia</span> could potentially lead to noticeable increase in GDP per capita</b>.
+        </p>
+    </div>
+</div>
+
+<!-- pure grid group -->
+<div class="pure-g">
+    <div class="pure-u-1-1 small-font">
+        <p>
+            This data visualisation is created by Adam Chong for FIT3179 2025<br/>
+            Data of work: 17/10/2025
+        </p>
+        <p>
+            This data visualisation is created from the following datasets: <br/>
+            1. <a href="https://ourworldindata.org/grapher/real-gdp-growth?country=MYS~SGP~BRN~KHM~IDN~LAO~MMR~PHL~THA~TLS~VNM\">Annual GDP growth, 1980 to 2030</a> (by International Monetary Fund (2025) - with minor processing by Our World in Data)<br/> 
+            2. <a href="https://data.worldbank.org/indicator/NE.CON.TOTL.ZS?end=2024&locations=MY&start=1960&view=chart">Final consumption expenditure (% of GDP) - Malaysia</a> (by World Bank Group)<br/>
+            3. <a href="https://ourworldindata.org/grapher/historical-gov-spending-gdp">Government spending as share of GDP</a> (by International Monetary Fund (2025), with minor processing by Our World in Data)<br/>
+            4. <a href="https://ourworldindata.org/grapher/foreign-direct-investment-net-inflows-as-share-of-gdp">Foreign direct investment, net inflows as share of GDP</a> (by IMF International Financial Statistics and Balance of Payments; World Bank International Debt Statistics and GDP estimates; and OECD GDP estimates (2025) - processed by Our World in Data)<br/>
+            5. <a href="https://open.dosm.gov.my/data-catalogue/gdp_annual_real_demand?series=abs&type=e6&visual=table">Annual Real GDP by Expenditure Type</a> (by Department of Statistics Malaysia)<br/>
+            6. <a href="https://ourworldindata.org/grapher/gdp-vs-happiness">Self-reported life satisfaction vs. GDP per capita, 2024</a> (Wellbeing Research Centre (2025); Eurostat, OECD, IMF, and World Bank (2025); Our World in Data - with major processing by Our World in Data)<br/>
+            7. <a href="https://ourworldindata.org/grapher/gdp-per-capita-worldbank">GDP per capita</a> (Eurostat, OECD, IMF, and World Bank (2025); Our World in Data - with minor processing by Our World in Data)<br/>
+        </p>
+    </div>
+</div>
+
+   <script type="text/javascript">
+    var specVis1 = "gdp_growth_rate.vg.json";
+    var specVis2 = "gdp_per_capita.vg.json";
+    var specVis3 = "consumption_gov_investment.vg.json";
+    var specVis4 = "import_export_trade.vg.json";
+    var specVis5 = "net_export.vg.json";
+    var specVis6 = "life_satisfaction.vg.json";
+
+
+    vegaEmbed('#vis1', specVis1, { "actions": false }).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+    vegaEmbed('#vis2', specVis2, { "actions": false}).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+    vegaEmbed('#vis3', specVis3, { "actions": false }).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+    vegaEmbed('#vis4', specVis4, { "actions": false }).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+    vegaEmbed('#vis5', specVis5, { "actions": false }).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+    vegaEmbed('#vis6', specVis6, { "actions": false }).then(function (result) {
+      // Access the Vega view instance (https://vega.github.io/vega/docs/api/view/) as result.view
+    }).catch(console.error);
+      </script>
+</body>
+
+</html>

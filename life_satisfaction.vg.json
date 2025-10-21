@@ -1,0 +1,136 @@
+{
+"$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+"width": "container",
+"height": 450,
+"title": { 
+    "text": "Life satisfaction score vs GDP per capita (2024)",
+    "fontSize": 20
+},
+"data":{
+    "url": "csv/gdp-vs-happiness.csv"
+},
+"layer": [
+    {
+        "transform": [
+            {"filter": "datum.Entity != 'Malaysia'"}
+        ],
+        "mark": {
+            "type": "circle",
+            "opacity": 0.3,
+            "color": "gray"
+        },
+        "encoding": {
+            "x": {
+                "field": "GDP per capita, PPP (constant 2021 international $)", 
+                "type": "quantitative",
+                "axis": {"grid": false}
+            },
+            "y": {
+                "field": "Cantril ladder score", 
+                "type": "quantitative", 
+                "title": "Life Satisfaction Score",
+                "axis": {"grid": false}
+            },
+            "tooltip": [
+                {"field": "Entity", "type": "nominal"},
+                {"field": "World regions according to OWID", "type": "nominal", "title": "Region"},
+                {"field": "GDP per capita, PPP (constant 2021 international $)", "type": "quantitative", "title": "GDP per capita", "format": "$,.2f"},
+                {"field": "Cantril ladder score", "type": "quantitative", "title": "Life satisfaction score", "format": ".2f"}
+            ]
+        }
+    },
+    {
+        "transform": [
+            {"filter": "datum.Entity == 'Malaysia'"}
+        ],
+        "mark": {
+            "type": "circle",
+            "opacity": 1,
+            "color": "blue",
+            "size": 200
+        },
+        "encoding": {
+            "x": {
+                "field": "GDP per capita, PPP (constant 2021 international $)", 
+                "type": "quantitative"
+            },
+            "y": {
+                "field": "Cantril ladder score", 
+                "type": "quantitative"
+            },
+            "tooltip": [
+                {"field": "Entity", "type": "nominal"},
+                {"field": "World regions according to OWID", "type": "nominal", "title": "Region"},
+                {"field": "GDP per capita, PPP (constant 2021 international $)", "type": "quantitative", "title": "GDP per capita", "format": "$,.2f"},
+                {"field": "Cantril ladder score", "type": "quantitative", "title": "Life satisfaction score", "format": ".2f"}
+            ]
+        }
+    },
+    {
+        "transform": [
+            {"filter": "datum.Entity == 'Malaysia'"}
+        ],
+        "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 10,
+            "dy": -5,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "blue"
+        },
+        "encoding": {
+            "x": {
+                "field": "GDP per capita, PPP (constant 2021 international $)", 
+                "type": "quantitative"
+            },
+            "y": {
+                "field": "Cantril ladder score", 
+                "type": "quantitative"
+            },
+            "text": {"value": "Malaysia"}
+        }
+    },
+    {
+        "transform": [
+            {
+                "regression": "Cantril ladder score",
+                "on": "GDP per capita, PPP (constant 2021 international $)",
+                "method": "log",
+                "extent": [1000, 150000]
+            }
+        ],
+        "mark": {
+            "type": "line",
+            "color": "green",
+            "strokeWidth": 3
+        },
+        "encoding": {
+            "x": {
+                "field": "GDP per capita, PPP (constant 2021 international $)",
+                "type": "quantitative"
+            },
+            "y": {
+                "field": "Cantril ladder score",
+                "type": "quantitative"
+            }
+        }
+    },
+    {
+        "mark": {
+            "type": "text",
+            "align": "left",
+            "fontSize": 12,
+            "color": "green",
+            "fontWeight": "bold",
+            "dx": 5,
+            "dy": -5
+        },
+        "encoding": {
+            "x": {"value": 500},
+            "y": {"value": 50},
+            "text": {"value": "Trendline"}
+        }
+    }
+]
+}

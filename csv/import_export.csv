@@ -1,0 +1,28 @@
+Type,Year,Value (in billions of RM)
+Import,2015,728.778
+Import,2016,739.23
+Import,2017,814.571
+Import,2018,826.694
+Import,2019,806.952
+Import,2020,743.087
+Import,2021,900.516
+Import,2022,1044.529
+Import,2023,966.855
+Export,2015,817.37
+Export,2016,828.155
+Export,2017,900.064
+Export,2018,917.462
+Export,2019,907.877
+Export,2020,830.157
+Export,2021,984.094
+Export,2022,1126.873
+Export,2023,1035.882
+Trade (Import + Export),2015,1546.148
+Trade (Import + Export),2016,1567.385
+Trade (Import + Export),2017,1714.635
+Trade (Import + Export),2018,1744.156
+Trade (Import + Export),2019,1714.829
+Trade (Import + Export),2020,1573.244
+Trade (Import + Export),2021,1884.61
+Trade (Import + Export),2022,2171.402
+Trade (Import + Export),2023,2002.737

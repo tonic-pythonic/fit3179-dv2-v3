@@ -1,0 +1,97 @@
+{
+"$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+"width": "container",
+"height": 450,
+"title": { 
+    "text": "Import, export and total trade in Malaysia (2015 to 2024)",
+    "fontSize": 20
+ },
+"layer": [
+{
+"data": {
+    "url": "csv/import_export.csv"
+    },
+"mark": {
+    "type": "line",
+    "point": true
+},
+"encoding": {
+    "x": { "field": "Year", "type": "temporal", "title": "Year", "timeUnit": "year", "axis": {"grid": false}},
+    "y": { "field": "Value (in billions of RM)", "type": "quantitative", "title": "Value (in billions of RM)", "axis": {"grid": false}},
+    "color": {
+        "field": "Type", "type": "nominal","legend": null,
+        "scale": {
+            "domain": ["Import", "Export", "Trade (Import + Export)"],
+            "range": ["#c51b8a", "#d95f02", "#7570b3"]
+        }
+},
+    "tooltip": [
+        {"field": "Year", "type": "temporal", "format": "%Y"},
+        {"field": "Type", "type": "nominal"},
+        {"field": "Value (in billions of RM)", "type": "quantitative", "format": ",.2f"}
+        ]   
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2020"}]
+    },
+    "mark": {
+        "type": "rule",
+        "strokeDash": [5, 5],
+        "color": "red",
+        "strokeWidth": 2
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        }
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2020"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 20},
+        "text": {"value": "Borders shut down due to Covid-19"}
+    }
+},
+{
+    "data": {
+    "values": [
+        {"label": "Import", "x": "2023", "y": 950, "color": "#c51b8a"},
+        {"label": "Export", "x": "2023", "y": 1030, "color": "#d95f02"},
+        {"label": "Trade (Import + Export)", "x": "2023", "y": 2000, "color": "#7570b3"}
+    ]
+    },
+    "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 5,
+    "fontWeight": "bold"
+    },
+    "encoding": {
+    "x": {"field": "x", "type": "temporal"},
+    "y": {"field": "y", "type": "quantitative"},
+    "text": {"field": "label", "type": "nominal"},
+    "color": {"field": "color", "type": "nominal", "scale": null}
+        }
+    }
+    ]
+}

@@ -1,0 +1,239 @@
+{
+"$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+"width": "container",
+"height": 450,
+"title": { 
+    "text": ["Consumer, government spending and foreign direct investment,", "as % of Malaysia's GDP (1960 to 2024)"],
+    "fontSize": 20
+ },
+"layer": [
+{
+"data": {
+    "url": "csv/spending_as_share_of_gdp.csv"
+    },
+"mark": {
+    "type": "line",
+    "point": true
+},
+"encoding": {
+    "x": { "field": "Year", "type": "temporal", "title": "Year", "timeUnit": "year", "axis": {"grid": false}},
+    "y": { "field": "Spending (% of GDP)", "type": "quantitative", "title":"Spending (as % of GDP)", "axis": {"grid": false}},
+    "color": {
+        "field": "Spending type", "type": "nominal","legend": null,
+        "scale": {
+            "domain": ["Consumer spending", "Foreign direct investment", "Government spending"],
+            "range": ["#c51b8a", "#d95f02", "#7570b3"]
+        }
+},
+    "tooltip": [
+        {"field": "Year", "type": "temporal", "format": "%Y"},
+        {"field": "Spending type", "type": "nominal"},
+        {"field": "Spending (% of GDP)", "type": "quantitative", "format": ".2f", "title": "Spending (as % of GDP)"}
+        ]   
+    }
+},
+{
+    "data": {
+        "values": [{"year": "1997"}]
+    },
+    "mark": {
+        "type": "rule",
+        "strokeDash": [5, 5],
+        "color": "red",
+        "strokeWidth": 2
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        }
+    }
+},
+{
+    "data": {
+        "values": [{"year": "1997"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 20},
+        "text": {"value": ["1997", "Asian", "financial", "crash"]}
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2001"}]
+    },
+    "mark": {
+        "type": "rule",
+        "strokeDash": [5, 5],
+        "color": "red",
+        "strokeWidth": 2
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        }
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2001"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 60},
+        "text": {"value": ["Dotcom bubble", "crash, 9/11", " attacks"]}
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2020"}]
+    },
+    "mark": {
+        "type": "rule",
+        "strokeDash": [5, 5],
+        "color": "red",
+        "strokeWidth": 2
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        }
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2020"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 60},
+        "text": {"value": "Covid-19 pandemic"}
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2008"}]
+    },
+    "mark": {
+        "type": "rule",
+        "strokeDash": [5, 5],
+        "color": "red",
+        "strokeWidth": 2
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        }
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2008"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 80},
+        "text": {"value": "2008 financial crisis"}
+    }
+},
+{
+    "data": {
+        "values": [{"year": "2020"}]
+    },
+    "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -10,
+        "fontSize": 11,
+        "color": "red"
+    },
+    "encoding": {
+        "x": {
+            "field": "year",
+            "type": "temporal",
+            "timeUnit": "year"
+        },
+        "y": {"value": 60},
+        "text": {"value": "Covid-19 pandemic"}
+    }
+},
+{
+    "data": {
+    "values": [
+        {"label": "Consumer spending", "x": "2024", "y": 73, "color": "#c51b8a"},
+        {"label": "Foreign direct investment", "x": "2024", "y": 4, "color": "#d95f02"},
+        {"label": "Government spending", "x": "2024", "y": 25, "color": "#7570b3"}
+    ]
+    },
+    "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 5,
+    "fontWeight": "bold"
+    },
+    "encoding": {
+    "x": {"field": "x", "type": "temporal"},
+    "y": {"field": "y", "type": "quantitative"},
+    "text": {"field": "label", "type": "nominal"},
+    "color": {"field": "color", "type": "nominal", "scale": null}
+        }
+    }
+    ]
+}
